@@ -21,6 +21,10 @@ jobs:
       - name: Unzip project
         run: unzip -q -o VanniAI_Upgrade_0.2.zip -d project
 
+      - name: Fix line 68
+        run: |
+          sed -i 's/RuleEngine.suggest(text)) { send(pending, it) }/RuleEngine.suggest(text), { send(pending, it) })/' project/VanniAssistant/app/src/main/java/com/krishan/vanniassistant/NotificationListener.kt
+
       - name: Setup Java 17
         uses: actions/setup-java@v5
         with:
@@ -51,8 +55,3 @@ jobs:
           path: '**/build/outputs/apk/debug/*.apk'
           if-no-files-found: error
           retention-days: 14
-
-      - name: Show broken file
-        if: failure()
-        run: |
-          grep -rlE "class Offer|RuleEngine *[({:]|(object|class) RuleEngine" project/VanniAssistant/app/src/main/java | xargs cat -n
