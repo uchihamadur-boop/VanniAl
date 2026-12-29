@@ -58,3 +58,7 @@ jobs:
           path: '**/build/outputs/apk/debug/*.apk'
           if-no-files-found: error
           retention-days: 14
+
+      - name: Show broken file
+        if: failure()
+        run: cat -n project/VanniAssistant/app/src/main/java/com/krishan/vanniassistant/NotificationListener.kt
