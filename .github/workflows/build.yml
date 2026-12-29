@@ -38,9 +38,14 @@ jobs:
 
       - name: Build APK
         run: |
-          if [ -f "VanniAssistant/settings.gradle.kts" ]; then
-            cd VanniAssistant
+          FILE=$(find . -name "settings.gradle" -o -name "settings.gradle.kts" | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "No settings.gradle found. Files in repo:"
+            find . -type f -not -path "./.git/*"
+            exit 1
           fi
+          cd "$(dirname "$FILE")"
+          echo "Building in $(pwd)"
           gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
