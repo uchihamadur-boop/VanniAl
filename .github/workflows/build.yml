@@ -41,14 +41,7 @@ jobs:
 
       - name: Build APK
         run: |
-          FILE=$(find . -name "settings.gradle" -o -name "settings.gradle.kts" | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "No settings.gradle found. Files after unzip:"
-            find . -type f -not -path "./.git/*"
-            exit 1
-          fi
-          cd "$(dirname "$FILE")"
-          echo "Building in $(pwd)"
+          cd project/VanniAssistant
           gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
@@ -61,4 +54,5 @@ jobs:
 
       - name: Show broken file
         if: failure()
-        run: cat -n project/VanniAssistant/app/src/main/java/com/krishan/vanniassistant/NotificationListener.kt
+        run: |
+          grep -rlE "class Offer|RuleEngine *[({:]|(object|class) RuleEngine" project/VanniAssistant/app/src/main/java | xargs cat -n
